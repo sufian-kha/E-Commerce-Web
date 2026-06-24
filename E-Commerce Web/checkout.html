@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - TrueCart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="bg-gray-50">
+    <div class="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <div class="mb-8">
+                <a href="index.html" class="flex items-center text-gray-600 hover:text-slate-900 transition">
+                     <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                     Back to Shopping
+                </a>
+            </div>
+            
+            <h1 class="text-3xl font-extrabold text-gray-900 mb-8">Checkout</h1>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Payment Form -->
+                <div class="md:col-span-2 space-y-6">
+                    <div class="bg-white p-8 rounded-2xl shadow-sm">
+                        <h2 class="text-xl font-bold mb-6 flex items-center">
+                            <svg class="w-6 h-6 mr-2 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                            Payment Details
+                        </h2>
+                        
+                        <form onsubmit="handlePayment(event)">
+                            <div class="mb-8">
+                                <label class="block text-gray-700 font-bold mb-4">Select Payment Method</label>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="paymentType" value="card" checked class="hidden peer" onchange="togglePaymentInputs('card')">
+                                        <div class="p-4 border-2 border-gray-100 rounded-xl peer-checked:border-slate-900 peer-checked:bg-slate-50 transition flex flex-col items-center gap-2">
+                                            <svg class="w-6 h-6 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                                            <span class="text-sm font-bold">Credit Card</span>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="paymentType" value="mobile" class="hidden peer" onchange="togglePaymentInputs('mobile')">
+                                        <div class="p-4 border-2 border-gray-100 rounded-xl peer-checked:border-slate-900 peer-checked:bg-slate-50 transition flex flex-col items-center gap-2">
+                                            <div class="flex gap-2">
+                                                <div class="w-4 h-4 bg-green-500 rounded-full"></div>
+                                                <div class="w-4 h-4 bg-red-500 rounded-full"></div>
+                                            </div>
+                                            <span class="text-sm font-bold">EasyPaisa / JazzCash</span>
+                                        </div>
+                                    </label>
+                                    <label class="col-span-2 cursor-pointer">
+                                        <input type="radio" name="paymentType" value="cod" class="hidden peer" onchange="togglePaymentInputs('none')">
+                                        <div class="p-4 border-2 border-gray-100 rounded-xl peer-checked:border-slate-900 peer-checked:bg-slate-50 transition flex items-center justify-center gap-3">
+                                            <svg class="w-6 h-6 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                                            <span class="text-sm font-bold">Cash on Delivery</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div id="cardInputs">
+                                <div class="mb-6">
+                                    <label class="block text-gray-700 font-semibold mb-2">Card Holder Name</label>
+                                    <input type="text" id="cardName" placeholder="John Doe" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-slate-900 outline-none">
+                                </div>
+                                
+                                <div class="mb-6">
+                                    <label class="block text-gray-700 font-semibold mb-2">Card Number</label>
+                                    <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-slate-900 outline-none tracking-widest">
+                                </div>
+                                
+                                <div class="grid grid-cols-2 gap-6 mb-8">
+                                    <div>
+                                        <label class="block text-gray-700 font-semibold mb-2">Expiry Date</label>
+                                        <input type="month" id="expiry" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-slate-900 outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-700 font-semibold mb-2">CVV</label>
+                                        <input type="text" id="cvv" placeholder="123" maxlength="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-slate-900 outline-none text-center">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="mobileInputs" class="hidden mb-8">
+                                <div class="mb-6">
+                                    <label class="block text-gray-700 font-semibold mb-2">Account Number (Phone)</label>
+                                    <input type="tel" id="mobileNumber" placeholder="03001234567" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-slate-900 outline-none">
+                                </div>
+                                <div class="p-4 bg-indigo-50 rounded-lg border border-indigo-100">
+                                    <p class="text-sm text-indigo-700">You will receive a prompt on your phone to authorize the payment after clicking 'Pay Now'.</p>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-slate-900 text-white py-4 rounded-xl font-bold text-lg hover:bg-slate-800 transition shadow-lg transform hover:-translate-y-1">
+                                Pay Now
+                            </button>
+                            
+                            <p class="text-center text-xs text-gray-500 mt-4 flex items-center justify-center">
+                                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                                Secure Encrypted Transaction
+                            </p>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Order Summary -->
+                <div class="md:col-span-1">
+                    <div id="checkoutSummary" class="sticky top-8">
+                        <!-- Summary injected via JS -->
+                        <div class="loading text-center py-8">Loading Summary...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        // Init summary
+        window.onload = loadCheckoutSummary;
+
+        function togglePaymentInputs(type) {
+            const cardInputs = document.getElementById('cardInputs');
+            const mobileInputs = document.getElementById('mobileInputs');
+            const submitBtn = document.querySelector('button[type="submit"]');
+            
+            if (type === 'card') {
+                cardInputs.classList.remove('hidden');
+                mobileInputs.classList.add('hidden');
+                submitBtn.textContent = 'Pay Now';
+            } else if (type === 'mobile') {
+                cardInputs.classList.add('hidden');
+                mobileInputs.classList.remove('hidden');
+                submitBtn.textContent = 'Pay Now';
+            } else {
+                cardInputs.classList.add('hidden');
+                mobileInputs.classList.add('hidden');
+                submitBtn.textContent = 'Confirm Order';
+            }
+        }
+    </script>
+</body>
+</html>

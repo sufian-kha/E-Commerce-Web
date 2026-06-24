@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - TrueCart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center">
+                    <img src="truecart-logo.png" alt="TrueCart" class="h-12 w-auto">
+                </a>
+                <a href="index.html" class="text-gray-600 hover:text-slate-900 font-medium flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    Back to Store
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 py-12">
+        <div class="max-w-6xl mx-auto">
+            <!-- User Profile Header -->
+            <div class="bg-white rounded-2xl shadow-sm p-8 mb-8">
+                <div class="flex items-center gap-6">
+                    <div class="w-20 h-20 bg-slate-900 rounded-full flex items-center justify-center">
+                        <span class="text-white font-bold text-3xl" id="userInitial">U</span>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold text-gray-900" id="userName">User Account</h1>
+                        <p class="text-gray-600" id="userEmail">user@example.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="mb-6">
+                <div class="flex gap-4 border-b">
+                    <button onclick="showTab('orders')" id="ordersTab" class="px-6 py-3 font-semibold text-slate-900 border-b-2 border-slate-900">
+                        Orders
+                    </button>
+                    <button onclick="showTab('returns')" id="returnsTab" class="px-6 py-3 font-semibold text-gray-600 hover:text-slate-900">
+                        Returns
+                    </button>
+                    <button onclick="showTab('profile')" id="profileTab" class="px-6 py-3 font-semibold text-gray-600 hover:text-slate-900">
+                        Profile
+                    </button>
+                </div>
+            </div>
+
+            <!-- Orders Section -->
+            <div id="ordersSection" class="bg-white rounded-2xl shadow-sm p-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Order History</h2>
+                <div id="ordersList">
+                    <!-- Orders will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Returns Section -->
+            <div id="returnsSection" class="hidden bg-white rounded-2xl shadow-sm p-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Return Requests</h2>
+                <div id="returnsList">
+                    <!-- Returns will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div id="profileSection" class="hidden bg-white rounded-2xl shadow-sm p-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Profile Information</h2>
+                <div id="profileInfo" class="space-y-4">
+                    <!-- Profile info will be loaded here -->
+                </div>
+            </div>
+        </div>
+    <!-- Cancel Order Modal -->
+    <div id="cancelOrderModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-xl max-w-md w-full mx-4 p-6">
+            <h3 class="text-xl font-bold text-gray-900 mb-4">Cancel Order</h3>
+            <p class="text-gray-600 mb-4">Please select a reason for cancellation:</p>
+            
+            <div class="space-y-3 mb-6">
+                <label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
+                    <input type="radio" name="cancelReason" value="Changed my mind" class="text-slate-900 focus:ring-slate-800">
+                    <span class="text-gray-700">Changed my mind</span>
+                </label>
+                <label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
+                    <input type="radio" name="cancelReason" value="Found a better price" class="text-slate-900 focus:ring-slate-800">
+                    <span class="text-gray-700">Found a better price</span>
+                </label>
+                <label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
+                    <input type="radio" name="cancelReason" value="Ordered by mistake" class="text-slate-900 focus:ring-slate-800">
+                    <span class="text-gray-700">Ordered by mistake</span>
+                </label>
+                <label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
+                    <input type="radio" name="cancelReason" value="Shipping time is too long" class="text-slate-900 focus:ring-slate-800">
+                    <span class="text-gray-700">Shipping time is too long</span>
+                </label>
+                <label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
+                    <input type="radio" name="cancelReason" value="Duplicate order" class="text-slate-900 focus:ring-slate-800">
+                    <span class="text-gray-700">Duplicate order</span>
+                </label>
+                <label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
+                    <input type="radio" name="cancelReason" value="Other" class="text-slate-900 focus:ring-slate-800">
+                    <span class="text-gray-700">Other</span>
+                </label>
+            </div>
+            
+            <div class="flex gap-3">
+                <button onclick="closeCancelModal()" class="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition">
+                    Keep Order
+                </button>
+                <button onclick="confirmCancelOrder()" class="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition">
+                    Cancel Order
+                </button>
+            </div>
+        </div>
+    </div>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize account page
+        window.onload = function() {
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Update user info
+            document.getElementById('userName').textContent = user.fullName || 'User';
+            document.getElementById('userEmail').textContent = user.email || '';
+            document.getElementById('userInitial').textContent = (user.fullName || 'U')[0].toUpperCase();
+            
+            // Load orders
+            loadOrderHistory();
+            loadReturns();
+            loadProfile();
+        };
+
+        function showTab(tab) {
+            // Hide all sections
+            document.getElementById('ordersSection').classList.add('hidden');
+            document.getElementById('returnsSection').classList.add('hidden');
+            document.getElementById('profileSection').classList.add('hidden');
+            
+            // Remove active state from all tabs
+            document.getElementById('ordersTab').classList.remove('text-slate-900', 'border-b-2', 'border-slate-900');
+            document.getElementById('returnsTab').classList.remove('text-slate-900', 'border-b-2', 'border-slate-900');
+            document.getElementById('profileTab').classList.remove('text-slate-900', 'border-b-2', 'border-slate-900');
+            
+            document.getElementById('ordersTab').classList.add('text-gray-600');
+            document.getElementById('returnsTab').classList.add('text-gray-600');
+            document.getElementById('profileTab').classList.add('text-gray-600');
+            
+            // Show selected section
+            if (tab === 'orders') {
+                document.getElementById('ordersSection').classList.remove('hidden');
+                document.getElementById('ordersTab').classList.add('text-slate-900', 'border-b-2', 'border-slate-900');
+                document.getElementById('ordersTab').classList.remove('text-gray-600');
+            } else if (tab === 'returns') {
+                document.getElementById('returnsSection').classList.remove('hidden');
+                document.getElementById('returnsTab').classList.add('text-slate-900', 'border-b-2', 'border-slate-900');
+                document.getElementById('returnsTab').classList.remove('text-gray-600');
+            } else if (tab === 'profile') {
+                document.getElementById('profileSection').classList.remove('hidden');
+                document.getElementById('profileTab').classList.add('text-slate-900', 'border-b-2', 'border-slate-900');
+                document.getElementById('profileTab').classList.remove('text-gray-600');
+            }
+        }
+
+        function loadProfile() {
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            const profileInfo = document.getElementById('profileInfo');
+            
+            profileInfo.innerHTML = `
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="md:col-span-2 bg-slate-50 p-4 rounded-lg border border-slate-100 flex items-center justify-between">
+                        <div>
+                            <h3 class="font-bold text-slate-950">My Wallet Balance</h3>
+                            <p class="text-sm text-slate-700">Refunds are credited here</p>
+                        </div>
+                        <span class="text-2xl font-bold text-slate-900">PKR ${(user.walletBalance || 0).toLocaleString()}</span>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Full Name</label>
+                        <p class="text-gray-900">${user.fullName || 'N/A'}</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Email</label>
+                        <p class="text-gray-900">${user.email || 'N/A'}</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Contact Number</label>
+                        <p class="text-gray-900">${user.contact || 'N/A'}</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Delivery Address</label>
+                        <p class="text-gray-900">${user.address ? `${user.address.street}, ${user.address.city}, ${user.address.postalCode}` : 'N/A'}</p>
+                    </div>
+                </div>
+                <div class="mt-6 pt-6 border-t">
+                    <button onclick="if(confirm('Are you sure you want to logout?')) { localStorage.removeItem('currentUser'); window.location.href='index.html'; }" class="bg-red-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-700 transition">
+                        Logout
+                    </button>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
